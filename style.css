@@ -1,0 +1,393 @@
+/* --- VARIABLES --- */
+:root {
+    --dark-amethyst: #10002bff;
+    --dark-amethyst-2: #240046ff;
+    --indigo-ink: #3c096cff;
+    --indigo-velvet: #5a189aff;
+    --royal-violet: #7b2cbfff;
+    --lavender-purple: #9d4eddff;
+    --mauve-magic: #c77dffff;
+    --mauve: #e0aaffff;
+    --white: #ffffff;
+    --emergency-red: #ff4757;
+}
+
+/* --- RESET & GLOBAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--dark-amethyst);
+    color: var(--mauve);
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- NAVIGATION --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: rgba(16, 0, 43, 0.95);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--indigo-ink);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* FORCE LOGO TO BE WHITE/PURPLE TO FIT THEME */
+.logo-img {
+    height: 45px;
+    filter: brightness(0) invert(1) drop-shadow(0 0 3px var(--royal-violet));
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--mauve-magic);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--white);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--mauve-magic);
+}
+
+.hamburger {
+    display: none;
+    font-size: 1.5rem;
+    color: var(--mauve-magic);
+    cursor: pointer;
+}
+
+/* --- HERO & VENT BOX --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at center, var(--dark-amethyst-2), var(--dark-amethyst));
+    padding: 0 20px;
+    margin-top: 60px; /* Offset for fixed nav */
+}
+
+.hero h1 {
+    font-size: 3rem;
+    color: var(--mauve-magic);
+    margin-bottom: 0.5rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--lavender-purple);
+    margin-bottom: 2rem;
+}
+
+.vent-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+}
+
+.vent-box {
+    background: rgba(60, 9, 108, 0.5);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--indigo-velvet);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: 0.5s ease;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    background: transparent;
+    border: none;
+    color: var(--white);
+    font-size: 1rem;
+    resize: none;
+    outline: none;
+    font-family: 'Quicksand', sans-serif;
+}
+
+textarea::placeholder {
+    color: rgba(224, 170, 255, 0.4);
+}
+
+.vent-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    border-top: 1px solid var(--indigo-ink);
+    padding-top: 10px;
+}
+
+.privacy-note {
+    font-size: 0.8rem;
+    color: var(--indigo-velvet);
+}
+
+.btn-primary {
+    background: var(--royal-violet);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: var(--mauve-magic);
+    box-shadow: 0 0 15px var(--royal-violet);
+}
+
+.vent-success {
+    display: none; /* Hidden by default */
+    text-align: center;
+    padding: 30px;
+}
+
+.vent-success i {
+    font-size: 3rem;
+    color: var(--mauve-magic);
+    margin-bottom: 10px;
+}
+
+.btn-secondary {
+    margin-top: 15px;
+    background: transparent;
+    border: 1px solid var(--mauve);
+    color: var(--mauve);
+    padding: 5px 15px;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+/* --- SECTIONS GENERAL --- */
+section {
+    padding: 60px 10%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--mauve-magic);
+    margin-bottom: 40px;
+}
+
+.about-text {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* --- TIMELINE (EVENTS) --- */
+.timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background-color: var(--indigo-velvet);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+}
+
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    background-color: inherit;
+    width: 50%;
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    right: -10px;
+    background-color: var(--mauve-magic);
+    border: 4px solid var(--dark-amethyst);
+    top: 20px;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.left { left: 0; }
+.right { left: 50%; }
+.left::before {
+    content: " ";
+    height: 0;
+    position: absolute;
+    top: 22px;
+    width: 0;
+    z-index: 1;
+    right: 30px;
+    border: medium solid var(--indigo-ink);
+    border-width: 10px 0 10px 10px;
+    border-color: transparent transparent transparent var(--indigo-ink);
+}
+.right::before {
+    content: " ";
+    height: 0;
+    position: absolute;
+    top: 22px;
+    width: 0;
+    z-index: 1;
+    left: 30px;
+    border: medium solid var(--indigo-ink);
+    border-width: 10px 10px 10px 0;
+    border-color: transparent var(--indigo-ink) transparent transparent;
+}
+.right::after { left: -10px; }
+
+.content {
+    padding: 20px;
+    background-color: var(--indigo-ink);
+    border-radius: 6px;
+}
+
+.content h3 { color: var(--mauve); margin-top: 5px; }
+.date { font-size: 0.9rem; color: var(--royal-violet); font-weight: bold; }
+
+/* --- TEAM GRID --- */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.team-card {
+    background: var(--dark-amethyst-2);
+    padding: 30px 20px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid var(--indigo-ink);
+    transition: 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--mauve-magic);
+}
+
+.team-img {
+    width: 100px;
+    height: 100px;
+    background: var(--royal-violet);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--white);
+}
+
+/* --- CONTACT & FOOTER --- */
+.contact-container {
+    text-align: center;
+    background: var(--indigo-ink);
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.contact-link {
+    display: inline-block;
+    margin: 20px 10px;
+    background: var(--royal-violet);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--dark-amethyst-2);
+    font-size: 0.9rem;
+    color: var(--indigo-velvet);
+}
+
+/* --- EMERGENCY BUTTON --- */
+.emergency-exit {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--emergency-red);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    text-decoration: none;
+    z-index: 9999;
+    transition: 0.3s;
+}
+.emergency-exit:hover { transform: scale(1.05); }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 100%;
+        background: var(--dark-amethyst-2);
+        padding: 20px;
+        text-align: center;
+    }
+
+    .nav-links.active { display: flex; }
+    .hamburger { display: block; }
+
+    /* Timeline Stacked */
+    .timeline::after { left: 31px; }
+    .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+    .timeline-item::after { left: 21px; }
+    .left::before, .right::before { left: 60px; border: medium solid var(--indigo-ink); border-width: 10px 10px 10px 0; border-color: transparent var(--indigo-ink) transparent transparent; }
+    .right { left: 0; }
+}

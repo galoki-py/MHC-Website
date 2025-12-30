@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MHC BVRIT | A Safe Space</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo-container">
+            <span class="logo-text">MHC BVRIT</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1>A safe space to just be.</h1>
+        <p>You don’t have to struggle in silence.</p>
+
+        <div class="vent-wrapper">
+            <div class="vent-box" id="ventBox">
+                <textarea id="ventInput" placeholder="What's on your mind? Type it here..."></textarea>
+                <div class="vent-actions">
+                    <span class="privacy-note"><i class="fas fa-lock"></i> Anonymous & Safe</span>
+                    <button onclick="letItGo()" class="btn-primary">Let it go</button>
+                </div>
+            </div>
+            <div id="ventSuccess" class="vent-success">
+                <i class="fas fa-dove"></i>
+                <h3>It's gone now.</h3>
+                <p>Sometimes, just saying it is enough.</p>
+                <button onclick="resetVent()" class="btn-secondary">Write another</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>We are a student-led community dedicated to mental wellness at BVRIT. Our goal is to destigmatize mental health conversations and provide a supportive environment where every student feels heard.</p>
+                <p>Whether you need a break, a friend, or professional guidance, MHC is here to bridge the gap.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="events">
+        <h2 class="section-title">Timeline & Events</h2>
+        <div class="timeline" id="timelineContainer">
+            <div class="timeline-item left">
+                <div class="content">
+                    <span class="date">Oct 10, 2025</span>
+                    <h3>World Mental Health Day</h3>
+                    <p>Interactive session on stress management and open mic.</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="content">
+                    <span class="date">Nov 15, 2025</span>
+                    <h3>Art Therapy Workshop</h3>
+                    <p>Expressing emotions through colors and canvas.</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="content">
+                    <span class="date">Upcoming</span>
+                    <h3>Exam Stress Buster</h3>
+                    <p>Guided meditation and study planning session.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team">
+        <h2 class="section-title">Meet the Team</h2>
+        <div class="team-grid" id="teamGrid">
+            </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get in Touch</h2>
+        <div class="contact-container">
+            <p>Have a suggestion or need to reach us?</p>
+            <a href="mailto:mhc@bvrit.ac.in" class="contact-link"><i class="fas fa-envelope"></i> Email Us</a>
+            <a href="https://instagram.com" target="_blank" class="contact-link"><i class="fab fa-instagram"></i> Follow on Instagram</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 MHC BVRIT. All rights reserved.</p>
+    </footer>
+
+    <a href="https://www.google.com" class="emergency-exit" title="Quick Exit to Google">
+        Exit <i class="fas fa-sign-out-alt"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
