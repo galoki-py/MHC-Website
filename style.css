@@ -609,7 +609,9 @@ footer {
     border-width: 10px 10px 10px 0;
     border-color: transparent var(--white) transparent transparent;
   }
-  .right {
+  
+  .right{
     left: 0;
   }
-}
+
+
